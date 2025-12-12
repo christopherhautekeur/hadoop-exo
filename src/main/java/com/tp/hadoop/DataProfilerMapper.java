@@ -25,12 +25,12 @@ public class DataProfilerMapper extends Mapper<LongWritable, Text, Text, StatsWr
 
 
         if (line == null || line.trim().isEmpty()) {
-            // ligne vide -> emit counts only
+            // ligne vide
             context.write(OUT_KEY, new StatsWritable(total, valid, fieldCountSum, amountSum));
             return;
         }
 
-        String[] parts = line.split(",", -1); // -1 to keep trailing empties
+        String[] parts = line.split(",", -1);
 
 
         if (parts.length >= 4) {
